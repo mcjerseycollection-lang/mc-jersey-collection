@@ -32,7 +32,11 @@
     search.value = ""; clear.hidden = true;
     if (push) history.pushState(state, "", paramsFor());
     render();
-    $("#coleccion").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+   if (document.body.classList.contains("catalog-inner")) {
+  window.scrollTo({ top: 0, behavior: "instant" });
+} else {
+  $("#coleccion").scrollIntoView({ behavior: "instant" });
+}
   }
   function button(label, action, className = "product-link") {
     const node = create("button", className, label); node.type = "button"; node.addEventListener("click", action); return node;
@@ -73,6 +77,11 @@
   function render() {
     grid.replaceChildren();
     const collection = repo.collection(state.collectionId), team = repo.team(state.teamId);
+
+    document.body.classList.toggle(
+      "catalog-inner",
+      Boolean(collection || state.query)
+    );
     if (state.query) {
       const results = repo.search(state.query);
       grid.className = "product-grid"; grid.append(breadcrumb([{ label: "Colecciones", action: () => navigate({ collectionId: null, teamId: null, productId: null }) }, { label: "Resultados" }]), header("Resultados de búsqueda", results.length, () => navigate({ collectionId: null, teamId: null })));
@@ -134,12 +143,35 @@
   document.querySelectorAll("[data-order-phone]").forEach((link) => { link.href = "https://wa.me/" + link.dataset.orderPhone + "?text=" + encodeURIComponent("Hola, quiero hacer un pedido en MC Jersey Collection. ¿Me pueden compartir disponibilidad?"); link.target = "_blank"; link.rel = "noopener noreferrer"; });
   $("#product-count").textContent = String(window.MC_CATALOG.products.length); $("#current-year").textContent = String(new Date().getFullYear());
   const heroProducts = repo.featured(); if (heroProducts.length) { let index = 0; const show = () => { const product = heroProducts[index]; const heroImage = productImage(product); setImage($("#hero-product-image"), heroImage, product.name); $("#hero-product-image").fetchPriority = "high"; $("#hero-product-name").textContent = product.name; $("#hero-product-type").textContent = product.type; $("#hero-product-price").textContent = money(product.price); $("#hero-product-count").textContent = String(index + 1).padStart(2, "0") + " / " + String(heroProducts.length).padStart(2, "0"); $("#hero-product-open").onclick = () => openProduct(product); index = (index + 1) % heroProducts.length; }; show(); setInterval(show, 3500); }
+  function goHome() {
+  state = {
+    collectionId: null,
+    teamId: null,
+    productId: null,
+    query: ""
+  };
+
+  search.value = "";
+  clear.hidden = true;
+
+  history.pushState(state, "", location.pathname);
+  render();
+
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+document.querySelectorAll('a[href="#inicio"]').forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    goHome();
+  });
+});
   const menu = $(".menu-toggle"), nav = $("#main-nav"); menu?.addEventListener("click", () => { const open = menu.getAttribute("aria-expanded") !== "true"; menu.setAttribute("aria-expanded", String(open)); nav.classList.toggle("open", open); });
   $("#mobile-nav")?.addEventListener("click", (event) => {
     const item = event.target.closest("[data-mobile-target]");
     if (!item) return;
     const target = item.dataset.mobileTarget;
-    if (target === "home") $(".hero")?.scrollIntoView({ behavior: "smooth" });
+   if (target === "home") goHome();
     if (target === "collection") $("#coleccion")?.scrollIntoView({ behavior: "smooth" });
     if (target === "search") {
       $("#coleccion")?.scrollIntoView({ behavior: "smooth" });

@@ -261,3 +261,46 @@ button.catalog-crumb{cursor:pointer}.catalog-crumb.is-current,button.catalog-cru
 }
 @media(max-width:767px) and (orientation:landscape){.mobile-nav{height:calc(60px + env(safe-area-inset-bottom))}.mobile-nav-item{min-height:52px;gap:.18rem;font-size:.56rem}.mobile-nav-item svg{width:19px;height:19px}body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}.hero-layout{padding-bottom:calc(4.5rem + env(safe-area-inset-bottom))}.modal-media{min-height:calc(100dvh - .5rem)}.modal-panel{grid-template-columns:1fr 1fr;overflow:auto}.modal-details{padding:2rem 1.25rem}}
 @media(prefers-reduced-motion:reduce){.mobile-nav,.mobile-nav-item,.mobile-nav-item::before{transition:none}.mobile-nav-item:active{transform:none}}
+/* Vistas internas del catálogo */
+
+body.catalog-inner .hero {
+  display: none;
+}
+
+body.catalog-inner #coleccion {
+  padding-top: 100px;
+  padding-bottom: 3rem;
+}
+
+body.catalog-inner #coleccion .section-heading {
+  display: none;
+}
+
+body.catalog-inner .catalog-tools {
+  margin-bottom: 1.25rem;
+}
+
+body.catalog-inner .catalog-breadcrumbs {
+  margin-bottom: 0;
+}
+
+body.catalog-inner .catalog-header {
+  margin-bottom: 0.5rem;
+  padding-bottom: 1rem;
+  gap: 1rem;
+}
+
+body.catalog-inner .catalog-header h3 {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+}
+
+@media (max-width: 767px) {
+  body.catalog-inner #coleccion {
+    padding-top: 85px;
+    padding-bottom: 2rem;
+  }
+
+  body.catalog-inner .catalog-header {
+    gap: 0.5rem;
+  }
+}
