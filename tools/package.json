@@ -1,0 +1,12 @@
+{
+  "name": "mc-jersey-catalog-tools",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Herramientas locales de procesamiento del catálogo de MC Jersey Collection",
+  "scripts": {
+    "optimize:catalog": "node optimize-images.js"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.5"
+  }
+}

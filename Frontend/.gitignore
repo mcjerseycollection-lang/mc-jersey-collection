@@ -1,0 +1,31 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Dependencies / build artifacts
+node_modules/
+dist/
+build/
+
+# Temporary files
+*.tmp
+*.temp
+
+# New catalog originals stay local; optimized WebP derivatives are public.
+/img/Página web img jerseys/
+
+# Image-processing scratch files (do not ignore catalog-optimized/).
+/js/catalog-data.js.tmp
+/img/catalog-optimized/**/*.tmp
